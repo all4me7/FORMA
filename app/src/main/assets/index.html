@@ -159,7 +159,7 @@ nav.fab-nav button:disabled,nav.fab-nav button:disabled:active{opacity:.4;backgr
 [data-dark=true] small,[data-dark=true] .muted,[data-dark=true] .empty{color:var(--muted)}
 [data-dark=true] input:not([type=checkbox]),[data-dark=true] textarea,[data-dark=true] select,[data-dark=true] .task-editor #remChoice{background:var(--panel);color:var(--ink);border-color:var(--line)}
 [data-dark=true] .task-editor #remChoice{background-image:none;appearance:auto}
-[data-dark=true] button:not(.icon):not(.save-page){background:var(--palette-accent);color:#202329}
+[data-dark=true] :where(button:not(.icon):not(.save-page)){background:var(--palette-accent);color:#202329}
 [data-dark=true] button.light,[data-dark=true] .comment{background:var(--panel);color:var(--ink)}
 [data-dark=true] .palette-grid button{background:transparent;color:var(--ink);border-color:var(--line)}
 [data-dark=true] .palette-grid button[aria-pressed=true]{border-color:var(--palette-accent)}
@@ -228,6 +228,19 @@ main.month-fixed:has(.week-board) .planner-nav{margin-inline:16px}
 .week-entry.overdue{background:#DEDEDB;color:#62645F;border-left-color:#999B97;opacity:.6}
 [data-dark=true] .week-entry.overdue{background:#45484B;color:#D0D2D4;border-left-color:#999B97}
 .week-entry.done-entry,.task.planner-done{opacity:.5}.week-entry.done-entry .week-entry-name,.task.planner-done h3{text-decoration:line-through}.week-done-check{flex:none;font-weight:700}
+
+/* Dark theme: component-specific surfaces, preserving semantic colors. */
+[data-dark=true] .week-panel .week-head{background:transparent;color:var(--palette-accent)}
+[data-dark=true] .week-entry{background:var(--palette-bg);color:var(--ink)}
+[data-dark=true] .week-entry.event{background:var(--calendar-bg);color:var(--ink)}
+[data-dark=true] .week-entry.overdue{background:#45484B;color:#D0D2D4;border-left-color:#999B97}
+[data-dark=true] .week-mini button{background:transparent;color:var(--palette-accent)}
+[data-dark=true] .week-mini button.inweek,[data-dark=true] .week-mini button.active{background:var(--palette-bg);color:var(--ink)}
+[data-dark=true] .palette-grid button{background:var(--panel);color:var(--ink)}
+[data-dark=true] .task h3{color:var(--ink)}
+[data-dark=true] .task.overdue h3{color:#a0a6ad}
+[data-dark=true] .planner-nav button.light,[data-dark=true] .month-nav button.light,[data-dark=true] .drawer-nav button.light{background:var(--panel);color:var(--ink)}
+[data-dark=true] .drawer-week button.active{color:var(--surface)}
 </style><main id="main"></main><nav class="fab-nav"><button id="completedButton" type="button" onclick="navView()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span id="completedLabel">Ukończone (0)</span></button><button id="primaryNav" type="button" onclick="completedView?deleteCompleted():addFromNav()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span id="primaryNavLabel">Dodaj zadanie</span></button></nav><section id="page" hidden aria-label="Szczegóły"><div class="page-inner" id="pageInner"></div></section><dialog id="dlg"></dialog><script>
 document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea,[contenteditable=true]"))e.preventDefault()});
 
