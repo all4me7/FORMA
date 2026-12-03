@@ -46,6 +46,8 @@ public class MainActivity extends Activity {
  @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){super.onRequestPermissionsResult(request,permissions,results);if(request==1&&notificationsAllowed())requestReminderPermissions();if(request==22&&w!=null)w.evaluateJavascript("calendarPermissionChanged()",null);}
  private boolean calendarAllowed(){return checkSelfPermission(android.Manifest.permission.READ_CALENDAR)==PackageManager.PERMISSION_GRANTED;}
  class Bridge {
+ @JavascriptInterface public void openNoteLink(String url){runOnUiThread(()->{try{Uri uri=Uri.parse(url);String scheme=uri.getScheme();if(!("https".equalsIgnoreCase(scheme)||"http".equalsIgnoreCase(scheme))||uri.getHost()==null)return;startActivity(new Intent(Intent.ACTION_VIEW,uri).addCategory(Intent.CATEGORY_BROWSABLE));}catch(Exception e){android.widget.Toast.makeText(MainActivity.this,"Nie można otworzyć linku",1).show();}});}
+
  @JavascriptInterface public boolean systemDark(){return MainActivity.this.systemDark();}
  @JavascriptInterface public void appearance(String mode){runOnUiThread(()->{if(!mode.equals(appearanceMode)){appearanceMode=mode;applyFullscreen();}});}
  @JavascriptInterface public boolean calendarAllowed(){return MainActivity.this.calendarAllowed();}
