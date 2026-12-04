@@ -1,4 +1,4 @@
-# FORMA 2.4.86
+# FORMA 2.4.87
 
 Android WebView app. Build APK using GitHub Actions workflow.
 
